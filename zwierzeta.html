@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do adopcji | Łapa i Dom</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+</head>
+<body>
+    <!-- Skrót do treści dla nawigacji klawiaturą -->
+    <a class="pomin-nawigacje" href="#tresc">Przejdź do treści</a>
+    <header class="naglowek">
+        <div class="kontener pasek">
+            <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"> Łapa<span> i Dom</span></a>
+            <nav aria-label="Nawigacja główna">
+                <ul class="menu-nawigacji">
+                    <li><a href="index.html">Strona główna</a></li>
+                    <li><a href="zwierzeta.html" aria-current="page">Do adopcji</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="tresc" class="kontener" tabindex="-1">
+        <section class="sekcja-adopcji" aria-labelledby="tytul-adopcji">
+            <div class="adopcja-wstep">
+                <p class="etykieta">NASI PODOPIECZNI</p>
+                <h1 id="tytul-adopcji">Znajdź swojego <span>przyjaciela.</span></h1>
+                <p class="wprowadzenie">Poznaj trzy zwierzaki, które czekają na kochający dom.</p>
+            </div>
+            <!-- Karty Bootstrap w siatce CSS Grid -->
+            <div class="siatka-zwierzat">
+                <article class="card karta-zwierzecia">
+                    <img class="card-img-top" src="assets/bruno.svg" alt="Ilustracja brązowego psa z klapniętymi uszami" width="480" height="320">
+                    <div class="card-body">
+                        <div class="karta-naglowek">
+                            <h2 class="card-title">Bruno</h2>
+                            <p class="wiek">4 lata</p>
+                        </div>
+                        <p class="card-text">Spokojny pies, który uwielbia spacery i towarzystwo człowieka.</p>
+                    </div>
+                </article>
+                <article class="card karta-zwierzecia">
+                    <img class="card-img-top" src="assets/figa.svg" alt="Ilustracja rudego kota z zielonymi oczami" width="480" height="320">
+                    <div class="card-body">
+                        <div class="karta-naglowek">
+                            <h2 class="card-title">Figa</h2>
+                            <p class="wiek">2 lata</p>
+                        </div>
+                        <p class="card-text">Ciekawska kotka, która lubi zabawę i drzemki w ciepłym miejscu.</p>
+                    </div>
+                </article>
+                <article class="card karta-zwierzecia">
+                    <img class="card-img-top" src="assets/luna.svg" alt="Ilustracja jasnego psa z ciemnymi łatami" width="480" height="320">
+                    <div class="card-body">
+                        <div class="karta-naglowek">
+                            <h2 class="card-title">Luna</h2>
+                            <p class="wiek">1 rok</p>
+                        </div>
+                        <p class="card-text">Energiczna suczka, która chętnie uczy się nowych sztuczek.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="stopka">
+        <div class="kontener stopka-uklad">
+            <p class="stopka-nazwa">Łapa i Dom</p>
+            <p class="autor">Hubert Bzdyra</p>
+        </div>
+    </footer>
+</body>
+</html>

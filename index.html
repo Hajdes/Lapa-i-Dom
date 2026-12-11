@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona główna | Łapa i Dom</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+</head>
+<body>
+    <!-- Skrót do treści dla nawigacji klawiaturą -->
+    <a class="pomin-nawigacje" href="#tresc">Przejdź do treści</a>
+    <header class="naglowek">
+        <div class="kontener pasek">
+            <a class="logo" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"> Łapa<span> i Dom</span></a>
+            <nav aria-label="Nawigacja główna">
+                <ul class="menu-nawigacji">
+                    <li><a href="index.html" aria-current="page">Strona główna</a></li>
+                    <li><a href="zwierzeta.html">Do adopcji</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="tresc" class="kontener" tabindex="-1">
+        <section class="powitanie" aria-labelledby="tytul-powitania">
+            <div class="powitanie-tekst">
+                <p class="etykieta">SCHRONISKO DLA ZWIERZĄT</p>
+                <h1 id="tytul-powitania">Każda łapa zasługuje na <span>dom.</span></h1>
+                <p class="wprowadzenie">Poznaj naszych podopiecznych. Daj im drugą szansę, a zyskasz wiernego przyjaciela na lata.</p>
+                <a class="btn btn-dark przycisk" href="zwierzeta.html">Poznaj zwierzaki <span aria-hidden="true">↗</span></a>
+            </div>
+            <img class="grafika-powitania" src="assets/schronisko.svg" alt="Ilustracja psa i kota siedzących przed domem w ogrodzie" width="720" height="600">
+        </section>
+        <section class="o-schronisku" aria-labelledby="tytul-o-schronisku">
+            <div>
+                <p class="etykieta">O NAS</p>
+                <h2 id="tytul-o-schronisku">Małe gesty, wielkie zmiany.</h2>
+            </div>
+            <div>
+                <p>Zapewniamy psom i kotom bezpieczne miejsce, opiekę i czas potrzebny do znalezienia nowego domu.</p>
+                <p>Chcesz adoptować zwierzaka? Poznaj jego charakter i skontaktuj się z nami, aby umówić spotkanie.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="stopka">
+        <div class="kontener stopka-uklad">
+            <p class="stopka-nazwa">Łapa i Dom</p>
+            <p class="autor">Hubert Bzdyra</p>
+        </div>
+    </footer>
+</body>
+</html>
