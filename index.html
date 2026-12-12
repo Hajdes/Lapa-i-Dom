@@ -18,6 +18,7 @@
                 <ul class="menu-nawigacji">
                     <li><a href="index.html" aria-current="page">Strona główna</a></li>
                     <li><a href="zwierzeta.html">Do adopcji</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
                 </ul>
             </nav>
         </div>
@@ -42,6 +43,30 @@
                 <p>Chcesz adoptować zwierzaka? Poznaj jego charakter i skontaktuj się z nami, aby umówić spotkanie.</p>
             </div>
         </section>
+        <section id="kontakt" class="sekcja-kontakt" aria-labelledby="tytul-kontakt">
+            <div>
+                <p class="etykieta">KONTAKT</p>
+                <h2 id="tytul-kontakt">Napisz do nas.</h2>
+                <p class="wprowadzenie">Chcesz dowiedzieć się więcej o adopcji lub poznać wybranego zwierzaka? Napisz do nas.</p>
+            </div>
+            <!-- Formularz Bootstrap z walidacją HTML -->
+            <form id="formularz-kontakt" class="formularz-kontakt" aria-describedby="opis-formularza">
+                <div class="mb-3">
+                    <label class="form-label" for="imie">Imię</label>
+                    <input class="form-control" id="imie" name="imie" type="text" autocomplete="given-name" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Adres e-mail</label>
+                    <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="wiadomosc">Wiadomość</label>
+                    <textarea class="form-control" id="wiadomosc" name="wiadomosc" rows="4" required></textarea>
+                </div>
+                <button class="btn btn-dark przycisk" type="submit">Wyślij zgłoszenie</button>
+                <p id="opis-formularza" class="opis-formularza">Formularz demonstracyjny. Dane nie są wysyłane.</p>
+            </form>
+        </section>
     </main>
     <footer class="stopka">
         <div class="kontener stopka-uklad">
@@ -49,5 +74,24 @@
             <p class="autor">Hubert Bzdyra</p>
         </div>
     </footer>
+    <!-- Popup Bootstrap po poprawnym wypełnieniu formularza -->
+    <div class="modal fade" id="popup-kontakt" tabindex="-1" aria-labelledby="tytul-popup" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="tytul-popup">Dziękujemy!</h2>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Formularz został poprawnie wypełniony. To wersja demonstracyjna, dlatego wiadomość nie została wysłana.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-dark przycisk" type="button" data-bs-dismiss="modal">Zamknij</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/kontakt.js"></script>
 </body>
 </html>

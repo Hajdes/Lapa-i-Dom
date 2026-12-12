@@ -323,13 +323,83 @@ h2 {
     }
 }
 
+/* Sekcja kontaktowa */
+.sekcja-kontakt {
+    display: grid; /* Układ siatki */
+    grid-template-columns: 1fr 1fr; /* Dwie równe kolumny */
+    gap: 48px; /* Odstęp między kolumnami */
+    padding-block: 36px 56px; /* Margines wewnętrzny góra i dół */
+    border-top: 1px solid var(--linia); /* Górne obramowanie */
+}
+
+.formularz-kontakt {
+    background: var(--bialy); /* Tło formularza */
+    padding: 24px; /* Margines wewnętrzny */
+    border: 1px solid var(--linia); /* Obramowanie formularza */
+    border-radius: 12px; /* Zaokrąglenie rogów */
+    min-width: 0; /* Możliwość zwężania kolumny */
+}
+
+.formularz-kontakt .form-label {
+    font-weight: 600; /* Pogrubienie etykiet */
+}
+
+.formularz-kontakt .form-control {
+    border-color: #7d9183; /* Kolor obramowania pól */
+    color: var(--tekst); /* Kolor wpisywanego tekstu */
+}
+
+.formularz-kontakt .form-control:focus {
+    border-color: var(--akcent); /* Obramowanie aktywnego pola */
+    box-shadow: 0 0 0 3px #32704e40; /* Obrys aktywnego pola */
+}
+
+.formularz-kontakt textarea {
+    resize: vertical; /* Zmiana wysokości pola */
+}
+
+.opis-formularza {
+    color: var(--tekst-pomocniczy); /* Kolor opisu */
+    font-size: 0.875rem; /* Rozmiar czcionki */
+    margin: 12px 0 0; /* Margines zewnętrzny od góry */
+}
+
+/* Dopasowanie popupu Bootstrap do strony */
+.modal-content {
+    --bs-modal-bg: var(--tlo); /* Tło popupu */
+    --bs-modal-border-color: var(--linia); /* Kolor obramowania */
+    --bs-modal-border-radius: 12px; /* Zaokrąglenie rogów */
+}
+
+.modal-title {
+    font-size: 1.8rem; /* Rozmiar nagłówka popupu */
+}
+
+.modal-body p {
+    margin: 0; /* Brak marginesu zewnętrznego */
+}
+
 .stopka .autor {
     margin-left: auto; /* Podpis przy prawej krawędzi */
     align-self: flex-end; /* Wyrównanie podpisu do końca */
     text-align: right; /* Wyrównanie tekstu do prawej */
 }
 
+@media (max-width: 900px) {
+    .sekcja-kontakt {
+        gap: 32px; /* Mniejszy odstęp między kolumnami */
+    }
+}
+
 @media (max-width: 640px) {
+    .sekcja-kontakt {
+        grid-template-columns: minmax(0, 1fr); /* Jedna kolumna */
+        gap: 24px; /* Odstęp między elementami */
+        padding-block: 28px 36px; /* Margines wewnętrzny góra i dół */
+    }
+    .formularz-kontakt {
+        padding: 18px; /* Mniejszy margines wewnętrzny */
+    }
     .stopka .autor {
         margin-left: auto; /* Podpis po prawej na telefonie */
     }
