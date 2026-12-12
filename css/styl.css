@@ -1,0 +1,336 @@
+/* Wspólna paleta kolorów obu podstron */
+:root {
+    --tlo: #f5f7f1; /* Kolor tła strony */
+    --tekst: #213d32; /* Główny kolor tekstu */
+    --tekst-pomocniczy: #4e6257; /* Kolor tekstu pomocniczego */
+    --akcent: #32704e; /* Kolor akcentu */
+    --linia: #d3ded1; /* Kolor obramowań */
+    --bialy: #ffffff; /* Białe tło i jasny tekst */
+}
+
+/* Podstawowe style i układ całej strony */
+body {
+    margin: 0; /* Brak marginesu zewnętrznego */
+    background-color: var(--tlo); /* Tło strony */
+    color: var(--tekst); /* Domyślny kolor tekstu */
+    font-family: Arial, Helvetica, sans-serif; /* Krój pisma */
+    line-height: 1.65; /* Wysokość linii tekstu */
+    min-height: 100vh; /* Minimum cała wysokość okna */
+    display: flex; /* Układ Flexbox */
+    flex-direction: column; /* Elementy jeden pod drugim */
+}
+
+main {
+    flex: 1; /* Wypełnienie wolnego miejsca nad stopką */
+}
+
+.kontener {
+    width: calc(100% - 48px); /* Szerokość z odstępem 24 px po bokach */
+    max-width: 1120px; /* Maksymalna szerokość kontenera */
+    margin-inline: auto; /* Wyśrodkowanie kontenera w poziomie */
+}
+
+.naglowek {
+    border-bottom: 1px solid var(--linia); /* Dolne obramowanie */
+    background: var(--bialy); /* Białe tło nagłówka */
+}
+
+/* Wspólny układ nagłówka i stopki */
+.pasek, .stopka-uklad {
+    display: flex; /* Układ Flexbox */
+    align-items: center; /* Wyśrodkowanie w pionie */
+    justify-content: space-between; /* Rozłożenie elementów przy krawędziach */
+    gap: 20px; /* Odstęp między elementami */
+    padding-block: 22px; /* Margines wewnętrzny góra i dół */
+}
+
+.logo {
+    color: var(--tekst); /* Kolor logo */
+    font-size: 1.5rem; /* Rozmiar czcionki */
+    font-weight: 800; /* Grubość czcionki */
+    letter-spacing: -0.035em; /* Zmniejszenie odstępu między literami */
+    text-decoration: none; /* Brak podkreślenia linku */
+    white-space: nowrap; /* Logo w jednej linii */
+}
+
+/* Selektory potomków wyróżniają fragmenty tekstu */
+.logo span, h1 span {
+    color: var(--akcent); /* Kolor wyróżnionego tekstu */
+}
+
+.menu-nawigacji {
+    display: flex; /* Układ poziomy menu */
+    flex-wrap: wrap; /* Zawijanie elementów do następnego wiersza */
+    gap: 28px; /* Odstęp między linkami */
+    margin: 0; /* Brak marginesu zewnętrznego */
+    padding: 0; /* Brak marginesu wewnętrznego */
+    list-style: none; /* Usunięcie punktorów listy */
+}
+
+.menu-nawigacji a {
+    display: inline-block; /* Link z własnym obszarem */
+    position: relative; /* Punkt odniesienia dla podkreślenia */
+    color: var(--tekst-pomocniczy); /* Kolor linku */
+    font-weight: 600; /* Pogrubienie tekstu */
+    text-decoration: none; /* Usunięcie domyślnego podkreślenia */
+    padding-block: 8px; /* Margines wewnętrzny góra i dół */
+    transition: color 0.2s ease; /* Płynna zmiana koloru */
+}
+
+/* Podkreślenie tworzone przez pseudoelement, bez dodatkowego HTML */
+.menu-nawigacji a::after {
+    content: ""; /* Utworzenie pseudoelementu */
+    position: absolute; /* Pozycja względem linku */
+    left: 0; /* Wyrównanie do lewej */
+    bottom: 3px; /* Odstęp od dolnej krawędzi */
+    width: 100%; /* Szerokość całego linku */
+    height: 2px; /* Grubość podkreślenia */
+    background: var(--akcent); /* Kolor podkreślenia */
+    transform: scaleX(0); /* Początkowo ukryte podkreślenie */
+    transform-origin: left; /* Rozwijanie od lewej */
+    transition: transform 0.2s ease; /* Płynne rozwijanie podkreślenia */
+}
+
+/* Kolor linku po najechaniu i na aktywnej stronie */
+.menu-nawigacji a:hover, .menu-nawigacji a[aria-current="page"] {
+    color: var(--akcent); /* Kolor aktywnego linku */
+}
+
+/* Podkreślenie przy najechaniu, fokusie i na aktywnej stronie */
+.menu-nawigacji a:hover::after, .menu-nawigacji a:focus-visible::after, .menu-nawigacji a[aria-current="page"]::after {
+    transform: scaleX(1); /* Pokazanie pełnego podkreślenia */
+}
+
+/* Widoczny fokus podczas nawigacji klawiaturą */
+a:focus-visible {
+    outline: 3px solid var(--akcent); /* Obrys aktywnego linku */
+    outline-offset: 4px; /* Odstęp obrysu od linku */
+}
+
+/* Link dostępności ukryty do momentu uzyskania fokusu */
+.pomin-nawigacje {
+    position: absolute; /* Pozycjonowanie poza układem strony */
+    top: 8px; /* Odstęp od góry */
+    left: 8px; /* Odstęp od lewej */
+    transform: translateY(-200%); /* Przesunięcie linku poza ekran */
+    z-index: 10; /* Warstwa nad pozostałymi elementami */
+    padding: 10px 16px; /* Margines wewnętrzny pion i poziom */
+    color: var(--bialy); /* Kolor tekstu */
+    background: var(--tekst); /* Kolor tła linku */
+}
+
+/* Pokazanie linku po uzyskaniu fokusu */
+.pomin-nawigacje:focus {
+    transform: translateY(0); /* Przywrócenie linku na ekran */
+}
+
+/* Układ tekstu i grafiki */
+.powitanie {
+    display: grid; /* Układ siatki */
+    grid-template-columns: 1fr 1fr; /* Dwie równe kolumny */
+    align-items: center; /* Wyrównanie w pionie */
+    gap: 48px; /* Odstęp między kolumnami */
+    padding-block: 54px; /* Margines wewnętrzny góra i dół */
+}
+
+.etykieta {
+    color: var(--akcent); /* Kolor etykiety */
+    font-size: 0.75rem; /* Rozmiar czcionki */
+    font-weight: 700; /* Pogrubienie tekstu */
+    letter-spacing: 0.14em; /* Odstęp między literami */
+    margin-bottom: 18px; /* Margines zewnętrzny od dołu */
+}
+
+/* Dekoracyjna kropka przed etykietą */
+.etykieta::before {
+    content: ""; /* Utworzenie pseudoelementu */
+    display: inline-block; /* Element obok tekstu */
+    width: 8px; /* Szerokość kropki */
+    height: 8px; /* Wysokość kropki */
+    background: var(--akcent); /* Kolor kropki */
+    border-radius: 50%; /* Okrągły kształt */
+    margin-right: 8px; /* Margines zewnętrzny od prawej */
+}
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif; /* Krój pisma nagłówków */
+    font-weight: 400; /* Normalna grubość czcionki */
+    line-height: 1.12; /* Wysokość linii tekstu */
+    letter-spacing: -0.035em; /* Zmniejszenie odstępu między literami */
+}
+
+h1 {
+    font-size: clamp(2.6rem, 5.3vw, 4.7rem); /* Płynny rozmiar czcionki od 2.6 do 4.7 rem */
+    margin-bottom: 24px; /* Margines zewnętrzny od dołu */
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem); /* Płynny rozmiar czcionki od 1.8 do 2.5 rem */
+}
+
+.wprowadzenie {
+    color: var(--tekst-pomocniczy); /* Kolor opisu */
+    font-size: 1.125rem; /* Rozmiar czcionki */
+    max-width: 440px; /* Maksymalna szerokość tekstu */
+    margin-bottom: 28px; /* Margines zewnętrzny od dołu */
+}
+
+/* Nadpisanie zmiennych przycisku Bootstrap */
+.btn.przycisk {
+    --bs-btn-color: var(--bialy); /* Kolor tekstu przycisku */
+    --bs-btn-bg: var(--tekst); /* Tło przycisku */
+    --bs-btn-border-color: var(--tekst); /* Kolor obramowania */
+    --bs-btn-hover-bg: var(--akcent); /* Tło po najechaniu */
+    --bs-btn-hover-border-color: var(--akcent); /* Obramowanie po najechaniu */
+    --bs-btn-hover-color: var(--bialy); /* Kolor tekstu po najechaniu */
+    --bs-btn-padding-x: 24px; /* Margines wewnętrzny po bokach */
+    --bs-btn-padding-y: 13px; /* Margines wewnętrzny góra i dół */
+    --bs-btn-border-radius: 24px; /* Zaokrąglenie rogów */
+    font-weight: 600; /* Pogrubienie tekstu */
+    transition: background-color 0.2s ease, border-color 0.2s ease; /* Płynna zmiana tła i obramowania */
+}
+
+.grafika-powitania {
+    display: block; /* Grafika jako element blokowy */
+    width: 100%; /* Pełna szerokość kolumny */
+    height: auto; /* Wysokość zachowująca proporcje */
+    border-radius: 24px; /* Zaokrąglenie rogów grafiki */
+}
+
+.o-schronisku {
+    border-top: 1px solid var(--linia); /* Górne obramowanie */
+    display: grid; /* Układ siatki */
+    grid-template-columns: 1fr 1fr; /* Dwie równe kolumny */
+    gap: 48px; /* Odstęp między kolumnami */
+    padding-block: 36px 56px; /* Margines wewnętrzny od góry i dołu */
+}
+
+/* Bezpośrednie akapity w div z wyłączeniem etykiet */
+.o-schronisku div > p:not(.etykieta) {
+    color: var(--tekst-pomocniczy); /* Kolor akapitów */
+}
+
+.sekcja-adopcji {
+    padding-block: 58px 70px; /* Margines wewnętrzny od góry i dołu */
+}
+
+.adopcja-wstep {
+    margin-bottom: 36px; /* Margines zewnętrzny od dołu */
+}
+
+/* Układ kart zwierząt */
+.siatka-zwierzat {
+    display: grid; /* Układ siatki */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Trzy równe kolumny z możliwością zwężania */
+    gap: 24px; /* Odstęp między kartami */
+}
+
+/* Dostosowanie karty Bootstrap do palety strony */
+.card.karta-zwierzecia {
+    --bs-card-border-color: var(--linia); /* Kolor obramowania karty */
+    --bs-card-border-radius: 18px; /* Zaokrąglenie rogów karty */
+    --bs-card-inner-border-radius: 17px; /* Zaokrąglenie wewnętrznych rogów */
+    --bs-card-bg: var(--bialy); /* Tło karty */
+    --bs-card-spacer-x: 22px; /* Margines wewnętrzny po bokach */
+    --bs-card-spacer-y: 22px; /* Margines wewnętrzny góra i dół */
+    color: inherit; /* Dziedziczenie koloru tekstu */
+}
+
+.karta-zwierzecia img {
+    height: auto; /* Zachowanie proporcji grafiki */
+}
+
+.karta-naglowek {
+    display: flex; /* Układ Flexbox */
+    align-items: baseline; /* Wyrównanie imienia i wieku do linii tekstu */
+    justify-content: space-between; /* Imię i wiek przy przeciwnych krawędziach */
+    flex-wrap: wrap; /* Zawijanie przy braku miejsca */
+    gap: 8px; /* Odstęp między elementami */
+}
+
+.karta-naglowek h2 {
+    font-size: 1.65rem; /* Rozmiar imienia zwierzaka */
+    margin: 0; /* Brak marginesu zewnętrznego */
+}
+
+.wiek {
+    color: var(--akcent); /* Kolor wieku */
+    font-weight: 700; /* Pogrubienie wieku */
+    margin: 0; /* Brak marginesu zewnętrznego */
+    white-space: nowrap; /* Wiek w jednej linii */
+}
+
+.karta-zwierzecia .card-text {
+    color: var(--tekst-pomocniczy); /* Kolor opisu zwierzaka */
+    margin-top: 12px; /* Margines zewnętrzny od góry */
+}
+
+.stopka {
+    border-top: 1px solid var(--linia); /* Górne obramowanie stopki */
+    background: var(--bialy); /* Białe tło stopki */
+    color: var(--tekst-pomocniczy); /* Kolor tekstu stopki */
+    font-size: 0.875rem; /* Rozmiar czcionki */
+}
+
+.stopka p {
+    margin: 0; /* Brak marginesu zewnętrznego */
+}
+
+.stopka-nazwa {
+    font-weight: 700; /* Pogrubienie nazwy */
+}
+
+/* Układ tabletowy */
+@media (max-width: 900px) {
+    .powitanie, .o-schronisku {
+        gap: 32px; /* Mniejszy odstęp między kolumnami */
+    }
+    .siatka-zwierzat {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Dwie równe kolumny */
+    }
+}
+
+/* Układ mobilny */
+@media (max-width: 640px) {
+    .kontener {
+        width: calc(100% - 32px); /* Szerokość z odstępem 16 px po bokach */
+    }
+    .pasek, .stopka-uklad {
+        flex-direction: column; /* Układ pionowy */
+        align-items: flex-start; /* Wyrównanie do lewej */
+        gap: 8px; /* Odstęp między elementami */
+        padding-block: 16px; /* Margines wewnętrzny góra i dół */
+    }
+    .menu-nawigacji {
+        gap: 18px; /* Mniejszy odstęp między linkami */
+    }
+    .powitanie, .o-schronisku, .siatka-zwierzat {
+        grid-template-columns: minmax(0, 1fr); /* Jedna kolumna */
+        gap: 24px; /* Odstęp między elementami siatki */
+    }
+    .powitanie, .sekcja-adopcji {
+        padding-block: 36px; /* Margines wewnętrzny góra i dół */
+    }
+    .o-schronisku {
+        padding-block: 28px 36px; /* Margines wewnętrzny od góry i dołu */
+    }
+}
+
+/* Wyłączenie animacji zgodnie z preferencją użytkownika */
+@media (prefers-reduced-motion: reduce) {
+    .menu-nawigacji a, .menu-nawigacji a::after, .btn.przycisk {
+        transition: none; /* Wyłączenie płynnych przejść */
+    }
+}
+
+.stopka .autor {
+    margin-left: auto; /* Podpis przy prawej krawędzi */
+    align-self: flex-end; /* Wyrównanie podpisu do końca */
+    text-align: right; /* Wyrównanie tekstu do prawej */
+}
+
+@media (max-width: 640px) {
+    .stopka .autor {
+        margin-left: auto; /* Podpis po prawej na telefonie */
+    }
+}
